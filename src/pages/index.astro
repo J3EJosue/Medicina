@@ -1,0 +1,146 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SearchInterface from "../components/SearchInterface";
+import ThemeToggle from "../components/ThemeToggle";
+import { Activity, Heart, Cross, ShieldCheck } from "lucide-react";
+---
+
+<Layout title="PharmaSearch GT - Comparador de Precios Premium">
+	<main class="relative min-h-screen overflow-hidden">
+		{/* Theme Toggle */}
+		<ThemeToggle client:load />
+
+		{/* Abstract Background Shapes */}
+		<div class="absolute inset-0 overflow-hidden pointer-events-none">
+			<div
+				class="absolute -top-[20%] -right-[10%] w-[50%] h-[50%] rounded-full bg-teal-100/50 dark:bg-teal-900/20 blur-3xl"
+			>
+			</div>
+			<div
+				class="absolute top-[20%] -left-[10%] w-[40%] h-[40%] rounded-full bg-blue-100/50 dark:bg-blue-900/20 blur-3xl"
+			>
+			</div>
+		</div>
+
+		<div
+			class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32"
+		>
+			{/* Hero Section */}
+			<div class="text-center max-w-4xl mx-auto mb-12">
+				<div
+					class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-slate-600 dark:text-slate-300 text-sm font-semibold mb-8"
+				>
+					<span class="relative flex h-2.5 w-2.5">
+						<span
+							class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+						></span>
+						<span
+							class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"
+						></span>
+					</span>
+					Precios en Tiempo Real
+				</div>
+
+				<h1
+					class="text-5xl md:text-7xl font-bold text-slate-900 dark:text-white tracking-tight mb-6 leading-tight"
+				>
+					Tu salud al <span
+						class="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-emerald-600 dark:from-teal-400 dark:to-emerald-400"
+						>mejor precio</span
+					>.
+				</h1>
+
+				<p
+					class="text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed"
+				>
+					La plataforma inteligente para comparar medicamentos en las
+					principales farmacias de Guatemala.
+					<span class="font-medium text-slate-700 dark:text-slate-300"
+						>Rápido. Confiable. Transparente.</span
+					>
+				</p>
+			</div>
+
+			{/* Search Interface */}
+			<div class="mb-24">
+				<SearchInterface client:load />
+			</div>
+
+			{/* Features / Trust Section */}
+			<div class="border-t border-slate-200 dark:border-slate-800 pt-16">
+				<div class="text-center mb-12">
+					<h2
+						class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest"
+					>
+						Farmacias Verificadas
+					</h2>
+				</div>
+
+				<div
+					class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-75"
+				>
+					{/* Galeno */}
+					<div
+						class="flex flex-col items-center gap-3 group grayscale hover:grayscale-0 transition-all duration-300"
+					>
+						<div
+							class="w-14 h-14 bg-white dark:bg-slate-800 rounded-2xl flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-sm border border-slate-100 dark:border-slate-700 group-hover:scale-110 group-hover:shadow-md transition-all"
+						>
+							<Activity size={28} strokeWidth={1.5} />
+						</div>
+						<span
+							class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide"
+							>Galeno</span
+						>
+					</div>
+
+					{/* Cruz Verde */}
+					<div
+						class="flex flex-col items-center gap-3 group grayscale hover:grayscale-0 transition-all duration-300"
+					>
+						<div
+							class="w-14 h-14 bg-white dark:bg-slate-800 rounded-2xl flex items-center justify-center text-green-700 dark:text-green-400 shadow-sm border border-slate-100 dark:border-slate-700 group-hover:scale-110 group-hover:shadow-md transition-all"
+						>
+							<Cross size={28} strokeWidth={1.5} />
+						</div>
+						<span
+							class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide"
+							>Cruz Verde</span
+						>
+					</div>
+
+					{/* Meykos */}
+					<div
+						class="flex flex-col items-center gap-3 group grayscale hover:grayscale-0 transition-all duration-300"
+					>
+						<div
+							class="w-14 h-14 bg-white dark:bg-slate-800 rounded-2xl flex items-center justify-center text-rose-500 dark:text-rose-400 shadow-sm border border-slate-100 dark:border-slate-700 group-hover:scale-110 group-hover:shadow-md transition-all"
+						>
+							<Heart size={28} strokeWidth={1.5} />
+						</div>
+						<span
+							class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide"
+							>Meykos</span
+						>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<footer class="bg-white dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 py-12 mt-12">
+			<div
+				class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4"
+			>
+				<div class="flex items-center gap-2">
+					<ShieldCheck className="text-teal-600 dark:text-teal-400" size={20} />
+					<span class="text-sm font-bold text-slate-700 dark:text-slate-300"
+						>PharmaSearch GT</span
+					>
+				</div>
+				<p class="text-slate-400 dark:text-slate-500 text-xs">
+					&copy; {new Date().getFullYear()} - Optimizando tu salud y economía.
+				</p>
+			</div>
+		</footer>
+	</main>
+</Layout>
